@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration, Login, and Display</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f382eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: rgb(238, 196, 196);
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(40, 127, 226, 0.1);
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: rgb(111, 184, 233);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    h2 {
+      color: #d14873;
+    }
+    #displayPage h2 {
+      color: rgb(39, 146, 39);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="registrationPage">
+    <h2>Registration</h2>
+    <label>ID Number:</label><br>
+    <input type="text" id="regId" required><br>
+    <label>Full Name:</label><br>
+    <input type="text" id="regName" required><br>
+    <label>Course:</label><br>
+    <input type="text" id="regCourse" required><br>
+    <label>Password:</label><br>
+    <input type="password" id="regPass" required><br>
+    <button onclick="register()">Register</button>
+    <p>Already registered? <a href="#" onclick="showLogin()">Login here</a></p>
+  </div>
+
+  <div class="container" id="loginPage" style="display:none;">
+    <h2>Login</h2>
+    <label>ID Number:</label><br>
+    <input type="text" id="loginId" required><br>
+    <label>Password:</label><br>
+    <input type="password" id="loginPass" required><br>
+    <button onclick="login()">Login</button>
+    <p>Don’t have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+  </div>
+
+  <div class="container" id="displayPage" style="display:none;">
+    <h2>Welcome!</h2>
+    <p id="displayName"></p>
+    <hr>
+    <p><b>ID Number:</b> <span id="displayId"></span></p>
+    <p><b>Course:</b> <span id="displayCourse"></span></p>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    function showLogin() {
+      document.getElementById("registrationPage").style.display = "none";
+      document.getElementById("loginPage").style.display = "block";
+      document.getElementById("displayPage").style.display = "none";
+    }
+
+    function showRegister() {
+      document.getElementById("registrationPage").style.display = "block";
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("displayPage").style.display = "none";
+    }
+
+    function register() {
+      let id = document.getElementById("regId").value;
+      let name = document.getElementById("regName").value;
+      let course = document.getElementById("regCourse").value;
+      let pass = document.getElementById("regPass").value;
+
+      if(id && name && course && pass) {
+        let user = { id, name, course, pass };
+        localStorage.setItem("user", JSON.stringify(user));
+        alert("Registration successful!");
+        showLogin();
+      } else {
+        alert("Please fill out all fields.");
+      }
+    }
+
+    function login() {
+      let id = document.getElementById("loginId").value;
+      let pass = document.getElementById("loginPass").value;
+
+      let storedUser = JSON.parse(localStorage.getItem("user"));
+      if(storedUser && id === storedUser.id && pass === storedUser.pass) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("displayPage").style.display = "block";
+        document.getElementById("displayName").textContent = storedUser.name;
+        document.getElementById("displayId").textContent = storedUser.id;
+        document.getElementById("displayCourse").textContent = storedUser.course;
+      } else {
+        alert("Invalid ID or Password!");
+      }
+    }
+
+    function logout() {
+      showLogin();
+      document.getElementById("loginId").value = "";
+      document.getElementById("loginPass").value = "";
+    }
+  </script>
+</body>
+</html>
